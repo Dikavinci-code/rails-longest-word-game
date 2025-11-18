@@ -1,0 +1,21 @@
+
+<div class="row" style="text-align: center;">
+  <h1>Result</h1>
+  <div>
+    <ul style="list-style: none; padding: 0; display: flex; justify-content: center; gap: 10px;">
+    <% @letters.chars.each do |letter|%>
+      <li class="letters"> <%= letter %> </li>
+    <%end%>
+    </ul>
+    <% if !@valid %>
+      <p>Sorry, <%= @word %> uses letters not available in <%= @letters %> .</p>
+    <%elsif !@data["found"] %>
+      <p>Sorry but <%=@word%> is not a valid word</p>
+    <%else%>
+      <p>Congratulations! <%=@word%> is a valid English word!</p>
+      <p>Your score is <%= session[:score] %> </p>
+    <%end%>
+    <%= link_to "Play Again", new_path, class: "btn btn-primary" %>
+
+  </div>
+</div>

@@ -1,0 +1,21 @@
+<div class="row" style="text-align: center;">
+  <h1>Longest word game</h1>
+  <div>
+      <form action="/score" method="POST" data-turbo="false">
+      <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+      <h2>Letters</h2>
+      <ul style="list-style: none; padding: 0; display: flex; justify-content: center; gap: 10px;">
+        <% @letters.each do |letter|%>
+          <li class="letters"> <%= letter %> </li>
+          <%end%>
+      </ul>
+      <label for="answer">What is the longest word you can find?</label>
+      <div class="input-group" style="max-width: 400px; margin: 0 auto;">
+        <input type="text" id="answer" name="answer" class="form-control">
+        <input type="submit" value="Submit" class="btn btn-primary">
+      </div>
+      <input type="hidden" name="letters" value="<%= @letters.join %>">
+    </form>
+    <p>Your score is <%= session[:score]%></p>
+  </div>
+</div>
